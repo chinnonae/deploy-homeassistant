@@ -87,9 +87,18 @@ Proceed with implementation? (awaiting approval)
   
 - **ALWAYS create reusable scripts for repeated operations**
   - Write shell scripts for operations that will be run multiple times
+  - **Use a single script with arguments/subcommands** instead of multiple separate scripts
+  - Example: `./scripts/manage.sh deploy` instead of separate `deploy.sh`, `update.sh`, etc.
   - Include proper error handling and logging in scripts
   - Document scripts in README.md
   - Ad-hoc commands for one-time operations are acceptable
+
+- **ALWAYS document VM-level changes**
+  - Record any configuration changes made on the VM
+  - Document package installations outside of the project codebase
+  - Keep a log in `VM_CHANGES.md` or similar
+  - Include date, reason, and exact commands used
+  - This helps with troubleshooting and server migration
 
 **Example of Safe Planning:**
 ```
@@ -103,8 +112,6 @@ Proceed with implementation? (awaiting approval)
 ### Scripts to Create
 - `scripts/deploy.sh` - Automated deployment script
 ```
-
-### 2. Git Commit Checkpoints
 
 **CRITICAL: After EVERY implementation (not just major topics):**
 
@@ -204,13 +211,16 @@ example.com {
 ├── docker-compose.yml          # Main orchestration file
 ├── .env                        # Environment variables (git-ignored)
 ├── .env.example               # Template for environment variables
+├── VM_CHANGES.md              # Log of VM-level changes (optional)
 ├── caddy/
 │   ├── Caddyfile             # Caddy configuration
 │   └── data/                 # Certificates and data (auto-managed)
 ├── homeassistant/
 │   └── config/               # Home Assistant configuration
-└── integrations/
-    └── [integration-name]/   # Additional integration containers
+├── integrations/
+│   └── [integration-name]/   # Additional integration containers
+└── scripts/
+    └── manage.sh             # Single management script with subcommands
 ```
 
 ### Documentation Standards
