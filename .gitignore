@@ -1,0 +1,18 @@
+# Environment variables
+.env
+
+# Caddy data and configuration
+caddy/data/
+caddy/config/
+caddy/logs/
+
+# Home Assistant configuration (contains sensitive data)
+homeassistant/config/*
+!homeassistant/config/.gitkeep
+
+# Docker volumes
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

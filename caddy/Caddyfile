@@ -1,0 +1,33 @@
+{
+    email {$ACME_EMAIL}
+    acme_dns cloudflare {$CF_API_TOKEN}
+}
+
+# Log rotation configuration
+# - Logs are kept for 30 days (720 hours)
+# - Rotation happens when Caddy reloads configuration
+# 
+# To manually rotate logs:
+#   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+#
+# To set up daily rotation via cronjob (run on VM):
+#   0 0 * * * cd /opt/homeassistant && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+#
+# When rotation occurs:
+#   1. Current access.log is closed
+#   2. File is renamed to access.log.<timestamp>
+#   3. New access.log is created
+#   4. Files older than roll_keep_for are deleted
+(logging) {
+    log {
+        output file /var/log/caddy/access.log {
+            roll_keep_for 720h
+        }
+        format json
+    }
+}
+
+{$DOMAIN} {
+    import logging
+    reverse_proxy localhost:8123
+}
