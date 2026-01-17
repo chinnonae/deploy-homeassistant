@@ -1,0 +1,16 @@
+# Home Assistant Configuration
+# For more information: https://www.home-assistant.io/docs/configuration/
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# HTTP Configuration (reverse proxy support)
+http: !include http.yaml
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml

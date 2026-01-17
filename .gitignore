@@ -6,8 +6,11 @@ caddy/data/
 caddy/config/
 caddy/logs/
 
-# Home Assistant configuration (contains sensitive data)
+# Home Assistant configuration
+# Only track our custom configuration files, exclude everything else
 homeassistant/config/*
+!homeassistant/config/configuration.yaml
+!homeassistant/config/http.yaml
 !homeassistant/config/.gitkeep
 
 # Docker volumes

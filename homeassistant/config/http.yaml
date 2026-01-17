@@ -1,0 +1,8 @@
+# HTTP Configuration for reverse proxy (Caddy)
+# This configures Home Assistant to accept requests from the reverse proxy
+
+use_x_forwarded_for: true
+trusted_proxies:
+  - 127.0.0.1  # IPv4 localhost
+  - ::1        # IPv6 localhost
+server_host: 0.0.0.0
