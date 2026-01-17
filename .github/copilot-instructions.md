@@ -69,6 +69,41 @@ This is a Home Assistant deployment project using Docker Compose with Caddy as a
 Proceed with implementation? (awaiting approval)
 ```
 
+### 3. Deployment and Operations Safety
+
+**Command Execution Guidelines:**
+
+- **ALWAYS ask for review before executing potentially dangerous commands**, including:
+  - Commands that delete files or directories (`rm`, `rmdir`)
+  - Commands that modify system configuration
+  - Commands that restart/stop services in production
+  - Commands that could cause data loss
+  - Commands that could lose access to the server (firewall changes, network config, etc.)
+  
+- **ALWAYS show exact commands in the plan** that will be executed
+  - Include full command syntax with all flags and arguments
+  - Show the working directory where commands will run
+  - Explain what each command does
+  
+- **ALWAYS create reusable scripts for repeated operations**
+  - Write shell scripts for operations that will be run multiple times
+  - Include proper error handling and logging in scripts
+  - Document scripts in README.md
+  - Ad-hoc commands for one-time operations are acceptable
+
+**Example of Safe Planning:**
+```
+## Proposed Changes
+
+### Commands to Execute
+1. `cd /home/chinnonae/workspace/homeassistant` - Navigate to project
+2. `docker compose build` - Build Caddy image with plugins
+3. `docker compose up -d` - Start services in detached mode
+
+### Scripts to Create
+- `scripts/deploy.sh` - Automated deployment script
+```
+
 ### 2. Git Commit Checkpoints
 
 **CRITICAL: After EVERY implementation (not just major topics):**
@@ -282,11 +317,15 @@ Before marking work as complete:
 ✅ **ALWAYS**: Plan first, get approval, then implement
 ✅ **ALWAYS**: Create a plan before making ANY changes (no exceptions)
 ✅ **ALWAYS**: Wait for explicit approval after presenting the plan
+✅ **ALWAYS**: Show exact commands in plans before execution
+✅ **ALWAYS**: Ask for review before running potentially dangerous commands
+✅ **ALWAYS**: Create scripts for repeated operations
 ✅ **ALWAYS**: Ask about Git commits after EVERY implementation (not just major milestones)
 ✅ **ALWAYS**: Prioritize security and best practices
 ✅ **ALWAYS**: Document your changes clearly
 ✅ **NEVER**: Commit sensitive data
 ✅ **NEVER**: Skip the planning phase (not even for "small" changes)
 ✅ **NEVER**: Proceed with implementation without user approval
+✅ **NEVER**: Run destructive commands without explicit user review
 ✅ **NEVER**: Proceed without addressing questions or concerns
 ✅ **NEVER**: Skip asking about commits after making changes
