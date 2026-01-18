@@ -6,7 +6,7 @@
 # Log rotation configuration
 # - Logs are kept for 30 days (720 hours)
 # - Rotation happens when Caddy reloads configuration
-# 
+#
 # To manually rotate logs:
 #   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
 #
@@ -29,12 +29,15 @@
 
 {$DOMAIN} {
     import logging
-    
+
+    # Redirect /esphome to /esphome/
+    redir /esphome /esphome/ permanent
+
     # ESPHome Dashboard (must be before catch-all)
     handle_path /esphome/* {
         reverse_proxy localhost:6052
     }
-    
+
     # Home Assistant (catch-all for everything else)
     handle {
         reverse_proxy localhost:8123

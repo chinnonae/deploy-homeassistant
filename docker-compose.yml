@@ -39,7 +39,6 @@ services:
     network_mode: host
     environment:
       - TZ=${TZ}
-      - ESPHOME_DASHBOARD_RELATIVE_URL=/esphome/
       - ESPHOME_TRUSTED_DOMAINS=${DOMAIN}
       - USERNAME=${ESPHOME_USERNAME}
       - PASSWORD=${ESPHOME_PASSWORD}
