@@ -6,6 +6,10 @@ caddy/data/
 caddy/config/
 caddy/logs/
 
+# ESPHome
+esphome/config/*
+!esphome/config/.gitkeep
+
 # Home Assistant configuration
 # Only track our custom configuration files, exclude everything else
 homeassistant/config/*

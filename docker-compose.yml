@@ -29,3 +29,21 @@ services:
     volumes:
       - ./homeassistant/config:/config
       - /run/dbus:/run/dbus:ro
+
+  # ESPHome Dashboard
+  esphome:
+    image: ghcr.io/esphome/esphome:stable
+    container_name: esphome
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+    environment:
+      - TZ=${TZ}
+      - ESPHOME_DASHBOARD_RELATIVE_URL=/esphome/
+      - ESPHOME_TRUSTED_DOMAINS=${DOMAIN}
+      - USERNAME=${ESPHOME_USERNAME}
+      - PASSWORD=${ESPHOME_PASSWORD}
+    volumes:
+      - ./esphome/config:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
